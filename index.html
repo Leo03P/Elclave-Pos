@@ -117,7 +117,7 @@ label{display:block;font-size:12px;color:var(--mu);margin:8px 0 3px;font-weight:
 .res.ok{background:color-mix(in srgb,var(--ok) 14%,var(--card));color:var(--ok)}.res.sb{background:color-mix(in srgb,var(--ac) 14%,var(--card));color:var(--ac)}.res.fl{background:color-mix(in srgb,var(--bad) 14%,var(--card));color:var(--bad)}
 .sub{font-weight:700;margin:10px 0 4px;color:var(--mu);font-size:12px;text-transform:uppercase}
 .fh{width:100%;border:0;background:none;color:var(--tx);font:inherit;padding:0;cursor:pointer;text-align:left}
-#login{position:fixed;inset:0;background:var(--bg);z-index:999;display:none;align-items:center;justify-content:center;padding:16px;overflow:auto}#login.show{display:flex}#login .box{width:100%;max-width:360px}
+#login{position:fixed;inset:0;background:var(--bg);z-index:999;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}#login.hide{display:none}#login .box{width:100%;max-width:360px}
 :focus-visible{outline:3px solid var(--pr);outline-offset:2px}
 #warn{position:sticky;top:0;z-index:50}#warn>div{background:#b91c1c;color:#fff;padding:10px 12px;font-weight:700;font-size:13.5px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .nh{color:rgba(255,255,255,.6);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin:14px 4px 6px}
@@ -136,10 +136,11 @@ label{display:block;font-size:12px;color:var(--mu);margin:8px 0 3px;font-weight:
  #toast{bottom:74px}
 }
 </style></head><body>
-<div id="login"></div><nav id="bnav"></nav><aside id="side"></aside><div id="ov" data-act="menu"></div><div id="wrap"><div id="warn"></div><header id="top"></header><main id="app"></main></div><div id="modal"></div><div id="toast" hidden></div>
-<script src="printer.js"></script>
+<div id="login"><div class="box card"><b style="font-size:20px">El Clave</b><p class="mu">Cargando aplicación…</p></div></div><nav id="bnav"></nav><aside id="side"></aside><div id="ov" data-act="menu"></div><div id="wrap"><div id="warn"></div><header id="top"></header><main id="app"></main></div><div id="modal"></div><div id="toast" hidden></div>
 <script>
 "use strict";
+const safeStore=(kind,k,v)=>{try{const st=window[kind];if(!st)return v===undefined?null:undefined;if(v===undefined)return st.getItem(k);if(v===null)st.removeItem(k);else st.setItem(k,v)}catch(_){return v===undefined?null:undefined}};
+
 const MODE="uni";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -215,9 +216,4 @@ async function del(col,id){
 
 const MET={usd:["USD","Efectivo USD"],cup:["CUP","Efectivo CUP"],tcup:["Transf. CUP","Transferencia CUP"],tusd:["Transf. USD","Transferencia USD"],zelle:["Zelle","Zelle"]};
 const isCup=m=>m==="cup"||m==="tcup",rate=m=>(m==="tcup"?+PS.rateT:+PS.rate)||0;
-const cup=n=>r2(n).toLocaleString("es",{minimumFractionDigits:2,maximumFractionDigits:2})+" CUP";
-const formasOf=s=>[...new Set((s.pays||[]).map(p=>(MET[p.m||"usd"]||MET.usd)[1]))].join(" + ");
-
-function cajaBal(){
- const b={usd:0,cup:0,tcup:0,tusd:0,zelle:0};
- Object.values(sales).forEach(s=>(s.pays||[]).forEach(
+const cup=n
